@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>X Follow Review</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">LOCAL CHROME EXTENSION</div>
+          <h1>X Follow Review</h1>
+        </div>
+        <span id="connection" class="connection">Checking X tab…</span>
+      </header>
+
+      <nav class="mode-tabs" aria-label="Review modes">
+        <button class="mode-tab selected" data-mode="following">My follows</button>
+        <button class="mode-tab" data-mode="reference">Common with A</button>
+        <button class="mode-tab" data-mode="inactive">Inactive</button>
+      </nav>
+
+      <section id="mode-copy" class="mode-copy"></section>
+
+      <section id="reference-controls" class="field-row hidden">
+        <label for="reference-handle">Reference account</label>
+        <div class="input-wrap"><span>@</span><input id="reference-handle" maxlength="15" placeholder="accountA" autocomplete="off"></div>
+      </section>
+      <section id="inactive-controls" class="field-row hidden">
+        <label for="inactive-years">No posts in</label>
+        <select id="inactive-years"><option value="1">1 year</option><option value="2">2 years</option></select>
+        <span class="hint">Replies count as activity.</span>
+      </section>
+
+      <section class="default-row">
+        <div>
+          <div class="section-label">Default label</div>
+          <div class="hint">Applied to new results; change any row below.</div>
+        </div>
+        <div class="segmented" role="group" aria-label="Default label">
+          <button id="default-keep" class="segment">Keep</button>
+          <button id="default-unfollow" class="segment">Unfollow</button>
+        </div>
+      </section>
+
+      <section class="actions">
+        <button id="capture-following" class="secondary hidden">Capture my following list</button>
+        <button id="scan" class="primary">Scan following page</button>
+        <div id="mode-note" class="hint"></div>
+      </section>
+
+      <section id="progress-panel" class="progress-panel hidden" aria-live="polite">
+        <div class="progress-head"><strong id="progress-title">Ready</strong><span id="progress-count"></span></div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+        <div id="progress-detail" class="hint"></div>
+        <div class="run-controls">
+          <button id="pause-run" class="secondary small">Pause</button>
+          <button id="resume-run" class="secondary small hidden">Resume</button>
+          <button id="stop-run" class="danger small">Stop</button>
+        </div>
+      </section>
+
+      <section class="settings">
+        <details>
+          <summary>Unfollow pacing</summary>
+          <div class="settings-grid">
+            <label>Wait between accounts <span><input id="delay-seconds" type="number" min="1" max="60" value="2"> sec</span></label>
+            <label>Accounts per batch <span><input id="batch-size" type="number" min="1" max="100" value="10"></span></label>
+            <label>Batch cooldown <span><input id="cooldown-seconds" type="number" min="5" max="600" value="60"> sec</span></label>
+          </div>
+          <p class="hint">The queue pauses when X shows a rate-limit or temporary-action warning.</p>
+        </details>
+      </section>
+
+      <section class="results-head">
+        <div><h2>Review queue</h2><span id="result-summary" class="hint">No accounts loaded</span></div>
+        <div class="filter-wrap"><label class="sr-only" for="filter">Filter queue</label><select id="filter"><option value="all">All</option><option value="inactive">Inactive</option><option value="unfollow">Unfollow</option><option value="keep">Keep</option></select></div>
+      </section>
+      <section id="users" class="users" aria-live="polite"></section>
+
+      <details class="log-details">
+        <summary>Recent run log</summary>
+        <div id="run-log" class="run-log"><div class="hint">No actions logged yet.</div></div>
+      </details>
+
+      <footer class="footer">
+        <span id="last-updated">Lists stay in this browser.</span>
+        <button id="clear-data" class="text-button">Clear local data</button>
+      </footer>
+      <button id="start-unfollow" class="unfollow-button" disabled>Start unfollow · 0 selected</button>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
